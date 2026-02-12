@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7,#fbc2eb,#a6c1ee);
+    background-size:400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    margin-top:15vh;
+}
+
+h1{
+    color:white;
+    text-shadow:0 0 15px hotpink;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{
+    background:#ddd;
+    position:absolute;
+}
+
+.popup{
+    position:fixed;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:10;
+}
+
+.teddy{
+    width:220px;
+    position:absolute;
+    bottom:60px;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <button class="yes" onclick="stage1()">Yes ❤️</button>
+    <button class="no" id="no1">No 🙈</button>
+</div>
+
+<script>
+
+/* Make ANY No button run */
+function makeRun(btn){
+    btn.addEventListener("mouseover",()=>{
+        btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+        btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+    });
+}
+
+/* Stage 0 */
+makeRun(document.getElementById("no1"));
+
+/* Stage 1 */
+function stage1(){
+    document.getElementById("mainBox").innerHTML=`
+        <h1>Are you sure you want to be mine? 😏</h1>
+        <p style="color:white;">There is no looking back…</p>
+        <button class="yes" onclick="stage2()">Yes ❤️</button>
+        <button class="no" id="no2">No 🙈</button>
+    `;
+    makeRun(document.getElementById("no2"));
+}
+
+/* Stage 2 Popup */
+function stage2(){
+    const popup=document.createElement("div");
+    popup.className="popup";
+    popup.innerHTML=`
+        <h2>It’s a trap of lifetime 😈</h2>
+        <p>Are you sure?</p>
+        <button class="yes" onclick="finalStage()">Yes ❤️</button>
+        <button class="no" id="no3">No 🙈</button>
+    `;
+    document.body.appendChild(popup);
+    makeRun(document.getElementById("no3"));
+}
+
+/* Final Stage */
+function finalStage(){
+    document.body.innerHTML=`
+        <h1 style="margin-top:15vh;">Welcome to Forever 💕</h1>
+        <h2 style="color:white;">Pasteliot 💖</h2>
+        <img id="teddy" class="teddy" src="bubududu-drive.gif">
+        <canvas id="fireworks"></canvas>
+    `;
+
+    startTeddy();
+    startFireworks();
+}
+
+/* Teddy Movement */
+function startTeddy(){
+    const teddy=document.getElementById("teddy");
+    let width=220;
+    let pos=window.innerWidth-width;  // start from RIGHT
+    let speed=3;
+    let direction=-1; // move left first
+
+    function animate(){
+        pos += speed * direction;
+
+        if(pos <= 0){
+            direction = 1;
+            teddy.style.transform="rotateY(180deg)";
+        }
+
+        if(pos >= window.innerWidth - width){
+            direction = -1;
+            teddy.style.transform="rotateY(0deg)";
+        }
+
+        teddy.style.left=pos+"px";
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+/* Advanced Fireworks */
+function startFireworks(){
+    const canvas=document.getElementById("fireworks");
+    const ctx=canvas.getContext("2d");
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    function randomColor(){
+        const colors=["#ff4d6d","#ffd6ff","#cdb4db","#ffc8dd","#bde0fe","#ffafcc","#bdb2ff"];
+        return colors[Math.floor(Math.random()*colors.length)];
+    }
+
+    function createExplosion(){
+        const x=Math.random()*canvas.width;
+        const y=Math.random()*canvas.height/2;
+
+        for(let i=0;i<50;i++){
+            const angle=Math.random()*2*Math.PI;
+            const radius=Math.random()*80;
+            ctx.beginPath();
+            ctx.arc(
+                x + Math.cos(angle)*radius,
+                y + Math.sin(angle)*radius,
+                3,
+                0,
+                2*Math.PI
+            );
+            ctx.fillStyle=randomColor();
+            ctx.fill();
+        }
+    }
+
+    setInterval(()=>{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        createExplosion();
+        createExplosion();
+    },500);
+}
+
+</script>
+
+</body>
+</html>
